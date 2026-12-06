@@ -179,11 +179,12 @@
     .hero-bottom-bar {
       width: 100%;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      padding-top: 0.65rem;
+      gap: 0.45rem;
+      padding-top: 0.7rem;
+      margin-top: 0.65rem;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -213,22 +214,41 @@
       flex-shrink: 0;
     }
 
+    .hero-yt-btn,
     .hero-play-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.58rem 1.05rem;
-      border-radius: 12px;
-      background: #0f172a;
-      color: #ffffff;
+      justify-content: center;
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 0.35rem;
+      padding: 0.5rem 0.45rem;
+      border-radius: 11px;
       text-decoration: none;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
       transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      margin-left: auto;
       white-space: nowrap;
+    }
+
+    .hero-yt-btn {
+      background: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+    }
+
+    .hero-yt-btn:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(220, 38, 38, 0.3);
+    }
+
+    .hero-play-btn {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+      margin-left: auto;
     }
 
     .hero-play-btn:hover {
@@ -237,6 +257,7 @@
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
     }
 
+    .hero-yt-btn:focus-visible,
     .hero-play-btn:focus-visible {
       outline: 3px solid #3b82f6;
       outline-offset: 2px;
@@ -526,6 +547,14 @@
         height: 118px;
       }
 
+      .hero-yt-btn,
+      .hero-play-btn {
+        flex: 0 0 auto;
+        gap: 0.55rem;
+        padding: 0.58rem 1.05rem;
+        font-size: 0.9rem;
+      }
+
       .bottom-actions-row {
         gap: 1rem;
       }
@@ -627,9 +656,6 @@
             <p class="hero-desc">
               A dedicated Android utility built for lodges, hotels, and guesthouses to digitise guest ID check-ins, read Masked Aadhaar QR codes, and manage guest records locally on your device.
             </p>
-          </div>
-
-          <div class="hero-bottom-bar">
             <div class="trust-badges">
               <span class="trust-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -653,6 +679,22 @@
                 For Lodges &amp; Hotels
               </span>
             </div>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <a
+              href="https://youtube.com/shorts/fUn67163xFg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-yt-btn"
+              aria-label="Watch YouTube video showing PhotoID Scanner for Lodges in real action"
+            >
+              <svg width="26" height="18" viewBox="0 0 36 26" fill="none" aria-hidden="true">
+                <rect width="36" height="26" rx="7" fill="#FFFFFF" />
+                <polygon points="14.5,7.5 14.5,18.5 24,13" fill="#dc2626" />
+              </svg>
+              <span>Watch YouTube Video</span>
+            </a>
 
             <a
               href="https://play.google.com/store/apps/details?id=com.photoidscanner.lodges"
@@ -751,18 +793,18 @@
             <div class="feature-media">
               <img
                 src="Sharing.jpg"
-                alt="Instantly share digital guest ID records from your mobile phone via WhatsApp, Telegram, or Email"
+                alt="Import guest photo IDs received on WhatsApp, Telegram, or Email directly into the app with one tap using the Android Share Sheet"
                 loading="lazy"
               />
             </div>
             <div class="feature-body">
               <div class="feature-meta">
                 <span class="feature-num">04</span>
-                <span class="feature-tag">Fast Export</span>
+                <span class="feature-tag">One-Tap Import</span>
               </div>
-              <h3 class="feature-title">Instantly share IDs from anywhere from your Mobile Phone</h3>
+              <h3 class="feature-title">Instantly Import Guest IDs from Anywhere on Your Mobile Phone</h3>
               <p class="feature-text">
-                Need to submit a guest record for verification or management review? Export and share formatted ID records directly from your phone whenever required.
+                When a guest sends their Photo ID through WhatsApp, Telegram, Email, or any other app, tap Share and choose PhotoID Scanner for Lodges from the Android Share Sheet to import it directly in a single tap.
               </p>
             </div>
           </article>
