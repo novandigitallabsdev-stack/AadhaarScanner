@@ -291,6 +291,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
+      align-items: start;
       margin-bottom: 2.25rem;
     }
 
@@ -331,7 +332,7 @@
     }
 
     .feature-body {
-      padding: 1.2rem 1.25rem 1.35rem;
+      padding: 1.15rem 1.25rem 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
@@ -375,10 +376,59 @@
       color: var(--text-primary);
     }
 
+    .feature-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #f8fafc;
+      color: var(--accent-blue);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .feature-toggle:hover {
+      background: var(--accent-blue-soft);
+      border-color: var(--border-hover);
+    }
+
+    .feature-toggle:focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    .feature-arrow {
+      transition: transform 0.25s ease;
+      display: block;
+    }
+
+    .feature-toggle[aria-expanded="true"] .feature-arrow {
+      transform: rotate(180deg);
+    }
+
+    .feature-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s ease;
+    }
+
+    .feature-panel.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .feature-panel-inner {
+      overflow: hidden;
+    }
+
     .feature-text {
       font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.55;
+      padding-top: 0.55rem;
     }
 
     /* Bottom 3-Part Single Row Action Buttons */
@@ -613,6 +663,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.5rem;
       }
+
+      .feature-title {
+        min-height: 2.7em;
+      }
     }
 
     @media (min-width: 1024px) {
@@ -740,9 +794,24 @@
                 <span class="feature-tag">UIDAI Compliant QR</span>
               </div>
               <h3 class="feature-title">Secure Aadhaar QRCode Scanner for Masked Aadhaar</h3>
-              <p class="feature-text">
-                Instantly scan and read official Aadhaar QR codes, supporting Masked Aadhaar so guest privacy is respected while check-in details are captured accurately.
-              </p>
+              <button
+                type="button"
+                class="feature-toggle"
+                aria-expanded="false"
+                aria-controls="feature-panel-1"
+                aria-label="Toggle explanation for Secure Aadhaar QRCode Scanner for Masked Aadhaar"
+              >
+                <svg class="feature-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="feature-panel-1" class="feature-panel" aria-hidden="true">
+                <div class="feature-panel-inner">
+                  <p class="feature-text">
+                    Instantly scan and read official Aadhaar QR codes, supporting Masked Aadhaar so guest privacy is respected while check-in details are captured accurately.
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -761,9 +830,24 @@
                 <span class="feature-tag">Follow Guidelines</span>
               </div>
               <h3 class="feature-title">Photocopies / Xerox of Aadhaar Card Banned by Govt. Of India</h3>
-              <p class="feature-text">
-                Avoid collecting loose paper photocopies at the front desk. Move to digital QR scanning and Masked Aadhaar records to help prevent misuse and align with UIDAI norms.
-              </p>
+              <button
+                type="button"
+                class="feature-toggle"
+                aria-expanded="false"
+                aria-controls="feature-panel-2"
+                aria-label="Toggle explanation for Photocopies / Xerox of Aadhaar Card Banned by Govt. Of India"
+              >
+                <svg class="feature-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="feature-panel-2" class="feature-panel" aria-hidden="true">
+                <div class="feature-panel-inner">
+                  <p class="feature-text">
+                    Avoid collecting loose paper photocopies at the front desk. Move to digital QR scanning and Masked Aadhaar records to help prevent misuse and align with UIDAI norms.
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -781,10 +865,25 @@
                 <span class="feature-num">03</span>
                 <span class="feature-tag">All Guest IDs</span>
               </div>
-              <h3 class="feature-title">Scan Other IDs with an advanced built-in Document Scanner</h3>
-              <p class="feature-text">
-                Capture clean, crisp scans of Driving Licences, Passports, Visas, and Voter ID cards with automatic edge framing using the built-in document scanner.
-              </p>
+              <h3 class="feature-title">Scan Multiple IDs with an advanced built-in Document Scanner</h3>
+              <button
+                type="button"
+                class="feature-toggle"
+                aria-expanded="false"
+                aria-controls="feature-panel-3"
+                aria-label="Toggle explanation for Scan Multiple IDs with an advanced built-in Document Scanner"
+              >
+                <svg class="feature-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="feature-panel-3" class="feature-panel" aria-hidden="true">
+                <div class="feature-panel-inner">
+                  <p class="feature-text">
+                    Capture clean, crisp scans of Driving Licences, Passports, Visas, and Voter ID cards with automatic edge framing using the built-in document scanner.
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -802,10 +901,25 @@
                 <span class="feature-num">04</span>
                 <span class="feature-tag">One-Tap Import</span>
               </div>
-              <h3 class="feature-title">Instantly Import Guest IDs from Anywhere on Your Mobile Phone</h3>
-              <p class="feature-text">
-                When a guest sends their Photo ID through WhatsApp, Telegram, Email, or any other app, tap Share and choose PhotoID Scanner for Lodges from the Android Share Sheet to import it directly in a single tap.
-              </p>
+              <h3 class="feature-title">Instantly Import Guest IDs from any App on your Device</h3>
+              <button
+                type="button"
+                class="feature-toggle"
+                aria-expanded="false"
+                aria-controls="feature-panel-4"
+                aria-label="Toggle explanation for Instantly Import Guest IDs from any App on your Device"
+              >
+                <svg class="feature-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="feature-panel-4" class="feature-panel" aria-hidden="true">
+                <div class="feature-panel-inner">
+                  <p class="feature-text">
+                    When a guest sends their Photo ID through WhatsApp, Telegram, Email, or any other app, tap Share and choose PhotoID Scanner for Lodges from the Android Share Sheet to import it directly in a single tap.
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -824,9 +938,24 @@
                 <span class="feature-tag">Smart Register</span>
               </div>
               <h3 class="feature-title">Maintain an organized Database of Guest IDs and Search efficiently</h3>
-              <p class="feature-text">
-                Keep every guest check-in neatly indexed on your phone. Look up any past or current guest record in seconds without flipping through dusty registers.
-              </p>
+              <button
+                type="button"
+                class="feature-toggle"
+                aria-expanded="false"
+                aria-controls="feature-panel-5"
+                aria-label="Toggle explanation for Maintain an organized Database of Guest IDs and Search efficiently"
+              >
+                <svg class="feature-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="feature-panel-5" class="feature-panel" aria-hidden="true">
+                <div class="feature-panel-inner">
+                  <p class="feature-text">
+                    Keep every guest check-in neatly indexed on your phone, look up any past or current guest record in seconds without flipping through dusty registers, and export multiple IDs at once as PDFs whenever needed.
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -844,10 +973,25 @@
                 <span class="feature-num">06</span>
                 <span class="feature-tag">Zero Paperwork</span>
               </div>
-              <h3 class="feature-title">Save Paper, Ink and Printing Cost and save Huge Physical space required to store large files</h3>
-              <p class="feature-text">
-                Eliminate recurring photocopy, toner, printer maintenance, and bulky filing-cabinet expenses by storing compact digital records safely on your device.
-              </p>
+              <h3 class="feature-title">Save Cost and Physical Space</h3>
+              <button
+                type="button"
+                class="feature-toggle"
+                aria-expanded="false"
+                aria-controls="feature-panel-6"
+                aria-label="Toggle explanation for Save Cost and Physical Space"
+              >
+                <svg class="feature-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="feature-panel-6" class="feature-panel" aria-hidden="true">
+                <div class="feature-panel-inner">
+                  <p class="feature-text">
+                    Save paper, ink, printing, and maintenance costs while freeing up the huge physical space needed to store large files and bulky paper registers.
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -933,5 +1077,18 @@
       </p>
     </footer>
   </div>
+
+  <script>
+    document.querySelectorAll('.feature-toggle').forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        if (!panel) return;
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!isExpanded));
+        panel.setAttribute('aria-hidden', String(isExpanded));
+        panel.classList.toggle('is-open', !isExpanded);
+      });
+    });
+  </script>
 </body>
 </html>
